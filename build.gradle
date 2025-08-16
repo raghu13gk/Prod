@@ -1,0 +1,79 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.2'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.notification'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    // Add Sonatype OSSRH for temporary fetching
+    maven {
+        url "https://oss.sonatype.org/content/repositories/releases/"
+    }
+}
+
+ext {
+    ifrugalVersion = "1.0.25"
+    software_amazon_awssdk_version = "2.20.38"
+}
+
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:2023.0.1"
+    }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+    implementation 'org.springframework.boot:spring-boot-starter-freemarker'
+    implementation 'software.amazon.awssdk:ses:2.20.50'
+    implementation 'com.amazonaws:aws-java-sdk-ses:1.12.374'
+    implementation 'org.xhtmlrenderer:flying-saucer-pdf:9.1.20'
+    implementation 'com.sun.mail:jakarta.mail:2.0.1'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    implementation 'org.json:json:20220320'
+
+    implementation 'net.logstash.logback:logstash-logback-encoder:7.3'
+//	implementation 'org.springframework.boot:spring-boot-starter-data-elasticsearch'
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'org.jsoup:jsoup:1.16.1'
+
+    implementation 'org.springframework.cloud:spring-cloud-starter-consul-config'
+    implementation 'org.springframework.cloud:spring-cloud-starter-consul-discovery'
+    implementation 'org.springframework.cloud:spring-cloud-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+//    implementation 'org.springframework.kafka:spring-kafka'
+    implementation 'org.springframework.kafka:spring-kafka:3.2.2'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+
+//    implementation 'org.springframework.kafka:spring-kafka:3.2.2'
+    implementation "com.github.ifrugal:lazydevs-utils:$ifrugalVersion"
+    implementation "software.amazon.awssdk:s3:${software_amazon_awssdk_version}"
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.0.2'
+
+
+
+}
+
+
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

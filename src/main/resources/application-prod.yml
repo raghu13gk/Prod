@@ -1,0 +1,53 @@
+spring:
+  kafka:
+    bootstrap-servers: a2be45791447d4783b0c614821a92d71-1654886032.ap-south-1.elb.amazonaws.com:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.fastays.notification.common.EventDTO
+      #        spring.json.value.default.type: com.fastays.notification.old.model.kafka
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+
+  data:
+    mongodb:
+      uri: mongodb+srv://fastays-prod-admin:cLJjxnhcgJlNyDfK@fastays-prod.crrms0v.mongodb.net/prod-db
+  freemarker:
+    template-loader-path: classpath:/templates
+
+  config:
+    import:
+      - "optional:consul:"
+
+  cloud:
+    consul:
+      host: a114c082990c641fb92c43b27d822539-215352215.ap-south-1.elb.amazonaws.com
+      port: 80
+      discovery:
+        register: true
+        enabled: true
+        deregister: false
+        prefer-ip-address: true
+        healthCheckPath: /actuator/health
+        healthCheckInterval: 60s
+        health-check-critical-timeout: 10s
+        scheme: http
+        health-check-tls-skip-verify: true
+        register-health-check: true
+aws:
+  ses:
+    access-key: AKIA2UC27ZXBCE5FYTET
+    secret-key: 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
+    region: ap-south-1
+  s3:
+
+    buckets:
+      "event": "whatsapp-notification-prod"
+    defaultBucket: fastays-dmc-prod
+    access-key: AKIA2UC27ZXBCE5FYTET
+    secret-key: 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
+    region: ap-south-1
+  secretsmanager:
+    secret-name: fastays-prod-credentials

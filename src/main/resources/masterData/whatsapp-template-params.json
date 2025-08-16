@@ -1,0 +1,20 @@
+{
+  "fastays_common_template" : ["firstName", "subject"],
+  "dmc_account_created_by_dmc_agent_tour": [],
+  "dmc_account_created_by_admin_tour_1": ["name", "phoneNumber"],
+  "dmc_account_updated_by_dmc_agent_tour": ["name", "phoneNumber"],
+  "dmc_account_updated_by_admin_tour": ["name", "phoneNumber"],
+  "dmc_account_status_by_admin_tour_approved": ["name"],
+  "dmc_account_status_by_admin_tour_rejected": ["name","remark"],
+  "package_created_by_dmc_agent_tour":["dmcName","pkgName","startDate","endDate","price","destinations"],
+  "package_created_by_admin_tour":["dmcName","pkgName","startDate","endDate","price","destinations"],
+  "package_updated_by_dmc_agent_tour": ["dmcName","pkgName","price","destinations"],
+  "package_updated_by_admin_tour": ["dmcName","pkgName","price","destinations"],
+  "package_status_by_admin_tour_approved": ["pkgName"],
+  "package_status_by_dmc_agent_tour_rejected": ["pkgName","remark"],
+
+  "booking_successful_to_dmc_by_dmc_agent_in_review": ["firstPassengerName","tourName","packageName","startDate","endDate","grandTotalAmount"],
+  "booking_successful_to_admin_by_dmc_agent_in_review": ["firstPassengerName","tourName","packageName","startDate","endDate","grandTotalAmount"]
+}
+
+

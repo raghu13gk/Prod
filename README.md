@@ -1,0 +1,1 @@
+fastays-notification-service

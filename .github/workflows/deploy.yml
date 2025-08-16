@@ -1,0 +1,61 @@
+
+name: Build and Push Docker Image
+
+# on:
+#   push:
+#     branches:
+#       - eks-deploy
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-trigger:
+    name: Build, Push to ECR, and Trigger Deployment
+    runs-on: ubuntu-latest
+
+    env:
+      IMAGE_NAME: fastays-email-notification-service
+      AWS_REGION: ap-south-1
+      SPRING_PROFILES_ACTIVE: prod  # Set your active profile here
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Build Docker image
+        run: |
+          echo "Using Spring profile: $SPRING_PROFILES_ACTIVE"
+          docker build \
+            --build-arg SPRING_PROFILES_ACTIVE=$SPRING_PROFILES_ACTIVE \
+            -t $IMAGE_NAME:latest .
+
+      - name: Tag and Push Docker image to ECR
+        run: |
+          ECR_URI=${{ steps.login-ecr.outputs.registry }}/pradeepit-internal/$IMAGE_NAME
+          docker tag $IMAGE_NAME:latest $ECR_URI:latest
+          docker push $ECR_URI:latest
+
+      - name: Trigger deployment in another repository
+        uses: peter-evans/repository-dispatch@v2
+        with:
+          token: ${{ secrets.REPO_ACCESS_TOKEN }}
+          repository: pradeepit-internal/deployments
+          event-type: deploy-trigger
+          client-payload: |
+            {
+              "service": "${{ env.IMAGE_NAME }}",
+              "image": "${{ steps.login-ecr.outputs.registry }}/pradeepit-internal/${{ env.IMAGE_NAME }}:latest",
+              "namespace": "fsty",
+              "profile": "${{ env.SPRING_PROFILES_ACTIVE }}"
+            }
